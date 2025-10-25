@@ -1,0 +1,44 @@
+name: Cypress E2E Tests
+
+on:
+  push:
+    branches:
+      - main
+      - development
+  pull_request:
+    branches:
+      - main
+      - development
+
+jobs:
+  cypress-run:
+    runs-on: ubuntu-latest # Use a standard GitHub runner
+
+    steps:
+      # 1. Checkout the repository code
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      # 2. Install Node.js
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      # 3. Install project dependencies
+      - name: Install dependencies
+        run: npm install
+
+      # 4. Run the Cypress tests using the official action
+      - name: Cypress run
+        uses: cypress-io/github-action@v6
+        with:
+          # Required: Specify the start-up command for your application 
+          # (e.g., if your app is a React app)
+          start: npm run start
+          # Optional: Wait for the application to start on this port
+          wait-on: 'http://localhost:3000' 
+          # Optional: Specify the browser (default is electron)
+          browser: chrome
+          # Optional: Specify the test folder if it's not the default 'cypress/e2e'
+          spec: cypress/e2e/**/*.cy.js

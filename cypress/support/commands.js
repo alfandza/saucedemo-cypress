@@ -48,3 +48,23 @@ Cypress.Commands.add('removeItemFromCart', (itemCount) => {
         cy.get('.btn.btn_secondary.btn_small.btn_inventory').eq(-1).click();
     }
 })
+
+//Go to Cart
+Cypress.Commands.add('goToCart', (item) => { 
+    cy.get('a[class="shopping_cart_link"]').click();
+
+    cy.url().should('equal', 'https://www.saucedemo.com/cart.html');
+
+    cy.get('[data-test="inventory-item"]').should('have.length', item);
+ })
+
+Cypress.Commands.add('goToCheckoutFillForm', (firstName, lastName, postalCode) => { 
+    cy.get('button[name="checkout"]').click();
+
+    cy.url().should('equal', 'https://www.saucedemo.com/checkout-step-one.html');
+    cy.get('input[name="firstName"]').type(firstName);
+    cy.get('input[name="lastName"]').type(lastName);
+    cy.get('input[name="postalCode"]').type(postalCode);
+    cy.get('input[name="continue"]').click();
+
+ })
